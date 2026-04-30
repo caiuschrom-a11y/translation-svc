@@ -1,0 +1,14 @@
+[project]
+name = "translation-svc"
+version = "0.1.0"
+description = "Bulk document translation via local Qwen. $0.005-0.02/word cost; charge $0.05-0.10/word."
+requires-python = ">=3.11"
+dependencies = ["openai>=1.55.0", "click>=8.1.0", "tenacity>=9.0.0", "pydantic>=2.9.0"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+translate = "src.cli:cli"
